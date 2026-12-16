@@ -88,7 +88,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     const items = all.slice((page - 1) * PER, page * PER);
     document.getElementById('pager').innerHTML = pages > 1 ? Array.from({length: pages}, (_, k) => `<a href="#" data-p="${k+1}" class="${k+1 === page ? 'active' : ''}">${k+1}</a>`).join('') : '';
     document.getElementById('list').innerHTML = items.map(i => `
-      <a class="news-item" href="detail.html?id=${i.id}">
+      <a class="news-item" href="${i.id}.html">
         <div class="date">${i.date}</div>
         <div class="tag">${i.tag[lang]}</div>
         <div>

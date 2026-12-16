@@ -21,7 +21,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   var CA = {"010101": "smoke-evacuator", "010102": "telescopic-smoke-pencil", "010103": "economy-smoke-pencil", "010104": "dual-extension-pencil", "010105": "surgical-pencil", "010106": "smoke-adapter", "010107": "laparoscopic", "010108": "esu-plate", "010201": "ecg-monitoring", "010202": "tab-electrode", "010203": "neonatal-electrode", "010204": "spo2-sensor", "010301": "emg-needle", "010302": "eeg-cup", "010303": "surface-electrode", "010304": "ionm-needle", "010305": "neuro-cable", "010401": "tens-electrode", "010402": "tens-unit", "010403": "ems-unit", "010404": "if-unit"};
   var p = location.pathname.replace(/^\/eng(?=\/|$)/, '').replace(/\/+$/, '');
   var q = new URLSearchParams(location.search), to = null;
-  if (p === '/product/list' || p === '/product/view') { var id = CA[q.get('ca_id')]; to = id ? '/products/detail.html?id=' + id : '/products/index.html'; }
+  if (p === '/product/list' || p === '/product/view') { var id = CA[q.get('ca_id')]; to = id ? '/products/' + id + '.html' : '/products/index.html'; }
   else if (/^\/product\/download2?$/.test(p)) to = '/downloads/index.html';
   else if (p === '/company/about' || p === '/company') to = '/company/about.html';
   else if (/^\/board\/news/.test(p)) to = '/news/index.html';

@@ -17,6 +17,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta content="strict-origin-when-cross-origin" name="referrer"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>News | Bioprotech</title>
+<!--BP:REDIRECT--><meta content="noindex" name="robots"/>
+<script>(function(){var K=["2026-medica", "ir-18", "2026-gmes", "ir-16", "ir-15", "ir-14", "ir-13", "ir-12", "ir-11", "ir-10", "ir-9", "ir-7", "ir-6", "ir-5", "ir-4"],A={},q=new URLSearchParams(location.search),v=q.get("id");v=A[v]||v;if(K.indexOf(v)<0)return;q.delete("id");var s=q.toString();location.replace(""+v+'.html'+(s?'?'+s:'')+location.hash);})();</script><!--/BP:REDIRECT-->
 <link href="../Bioprotech Design System/colors_and_type.css" rel="stylesheet"/>
 <link href="../assets/css/site.css" rel="stylesheet"/>
 <style>
@@ -89,7 +91,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script src="../assets/js/chrome.js"></script>
 <script>
 (async function () {
-  const id = window.bpQuery('id');
+  const id = window.BP_PAGE_ID || window.bpQuery('id');
   const res = await fetch('../assets/data/news.json');
   const data = await res.json();
   const lang = window.bpLang();
@@ -99,7 +101,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   const bpSeo = (d, u) => { const s = String(d || '').replace(/\s+/g, ' ').trim().slice(0, 160); let m = document.querySelector('meta[name="description"]'); if (!m) { m = document.createElement('meta'); m.name = 'description'; document.head.appendChild(m); } m.content = s; let c = document.querySelector('link[rel="canonical"]'); if (!c) { c = document.createElement('link'); c.rel = 'canonical'; document.head.appendChild(c); } c.href = 'https://www.protechsite.com' + u; };
   document.title = `${item.title[lang]} | Bioprotech`;
-  bpSeo((item.summary && (item.summary.en || item.summary[lang] || item.summary.ko)) || item.title.en, `/news/detail.html?id=${item.id}`);
+  bpSeo((item.summary && (item.summary.en || item.summary[lang] || item.summary.ko)) || item.title.en, `/news/${item.id}.html`);
   document.getElementById('crumb').textContent = item.title[lang];
   document.getElementById('h1').textContent = item.title[lang];
   document.getElementById('tag').textContent = item.tag[lang];
@@ -133,8 +135,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   const next = data.items[idx + 1];
   document.getElementById('prev').style.visibility = prev ? 'visible' : 'hidden';
   document.getElementById('next').style.visibility = next ? 'visible' : 'hidden';
-  if (prev) document.getElementById('prev').href = `detail.html?id=${prev.id}`;
-  if (next) document.getElementById('next').href = `detail.html?id=${next.id}`;
+  if (prev) document.getElementById('prev').href = `${prev.id}.html`;
+  if (next) document.getElementById('next').href = `${next.id}.html`;
 })();
 </script>
 </body>

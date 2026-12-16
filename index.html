@@ -435,16 +435,16 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
 <nav aria-label="Product categories" class="hero-tabs">
 <div class="wrap">
-<a data-cat="esu" href="products/category.html?cat=esu">
+<a data-cat="esu" href="products/category-esu.html">
 <span class="t-ko en-only">Electro Surgery</span><span class="t-en">ESU</span>
 </a>
-<a data-cat="cardio" href="products/category.html?cat=cardio">
+<a data-cat="cardio" href="products/category-cardio.html">
 <span class="t-ko en-only">Cardiology</span><span class="t-en">ECG</span>
 </a>
-<a data-cat="neuro" href="products/category.html?cat=neuro">
+<a data-cat="neuro" href="products/category-neuro.html">
 <span class="t-ko en-only">Neurology</span><span class="t-en">EEG · EMG</span>
 </a>
-<a data-cat="pain" href="products/category.html?cat=pain">
+<a data-cat="pain" href="products/category-pain.html">
 <span class="t-ko en-only">Pain Management</span><span class="t-en">TENS</span>
 </a>
 </div>
@@ -679,7 +679,7 @@ window.BP_CAT_DATA = {
       .then(d => {
         const items = (d.items || []).slice(0, 4);
         wrap.innerHTML = items.map(it => `
-          <a class="news-card" href="news/detail.html?id=${it.id}">
+          <a class="news-card" href="news/${it.id}.html">
             <div class="news-meta">
               <span class="news-tag">${it.tag[lang]}</span>
               <span class="news-date">${it.date}</span>
@@ -759,7 +759,7 @@ window.BP_CAT_DATA = {
           '</div>' +
           '<div class="cat-pane-items">' +
             items.map(function(p) {
-              return '<a class="cat-item" href="products/detail.html?id=' + p.id + '">' +
+              return '<a class="cat-item" href="products/' + p.id + '.html">' +
                 '<span class="item-name">' + p.name[l] + '</span>' +
                 '<span class="item-tagline">' + p.tagline[l] + '</span>' +
                 '<span class="item-arr">→</span>' +
@@ -767,7 +767,7 @@ window.BP_CAT_DATA = {
             }).join('') +
           '</div>' +
           '<div class="cat-panel-foot">' +
-            '<a class="cat-panel-viewall" href="products/category.html?cat=' + catId + '">' +
+            '<a class="cat-panel-viewall" href="products/category-' + catId + '.html">' +
               (VA[l] || 'View All') + ' →' +
             '</a>' +
           '</div>' +
@@ -855,11 +855,11 @@ window.BP_CAT_DATA = {
 </style>
 <div aria-label="MEDICA 2026" class="bp-pops" id="bpPops">
   <div aria-label="MEDICA 2026 invitation" class="bp-pop" data-key="bp_pop_medica_invite" role="dialog">
-    <a href="news/detail.html?id=2026-medica&amp;ref=popup_invite"><img alt="Visit Bio Protech at MEDICA 2026, Hall 10 / Stand 10D30, 16-19 November 2026, Düsseldorf" src="assets/img/popup/medica2026-invite.jpg"/></a>
+    <a href="news/2026-medica.html?ref=popup_invite"><img alt="Visit Bio Protech at MEDICA 2026, Hall 10 / Stand 10D30, 16-19 November 2026, Düsseldorf" src="assets/img/popup/medica2026-invite.jpg"/></a>
     <div class="bp-pop-bar"><button class="today" type="button">Don't show again today</button><button class="x" type="button">Close ✕</button></div>
   </div>
   <div aria-label="MEDICA 2026 venue map" class="bp-pop" data-key="bp_pop_medica_map" role="dialog">
-    <a href="news/detail.html?id=2026-medica&amp;ref=popup_map"><img alt="MEDICA 2026 venue map - Hall 10, Stand 10D30" src="assets/img/popup/medica2026-map.jpg"/></a>
+    <a href="news/2026-medica.html?ref=popup_map"><img alt="MEDICA 2026 venue map - Hall 10, Stand 10D30" src="assets/img/popup/medica2026-map.jpg"/></a>
     <div class="bp-pop-bar"><button class="today" type="button">Don't show again today</button><button class="x" type="button">Close ✕</button></div>
   </div>
 </div>

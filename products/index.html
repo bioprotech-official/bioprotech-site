@@ -77,7 +77,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     const img = IMG[cat.id]
       ? `<img src="../assets/img/categories/${IMG[cat.id]}-tall.jpg" alt="${cat.name.en}" loading="lazy">`
       : `<span class="none">${cat.sub.en}</span>`;
-    return `<a class="cat-card" href="category.html?cat=${cat.id}" title="${cat.desc[lang]} (${n}${U[lang]})">
+    return `<a class="cat-card" href="category-${cat.id}.html" title="${cat.desc[lang]} (${n}${U[lang]})">
       <div class="cat-img" data-cat="${cat.id}">${img}</div>
       <div class="cat-body">
         <div><div class="cat-code">${cat.sub.en}</div><h2>${cat.name.en}${lang !== 'en' ? `<small>${cat.name[lang]}</small>` : ''}</h2></div>

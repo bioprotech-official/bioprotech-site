@@ -17,6 +17,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta content="strict-origin-when-cross-origin" name="referrer"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Product Detail | Bioprotech</title>
+<!--BP:REDIRECT--><meta content="noindex" name="robots"/>
+<script>(function(){var K=["smoke-evacuator", "telescopic-smoke-pencil", "economy-smoke-pencil", "dual-extension-pencil", "surgical-pencil", "smoke-adapter", "laparoscopic", "esu-plate", "ecg-monitoring", "ecg-diaphoretic", "ecg-radiolucent", "ecg-stress-holter", "tab-electrode", "neonatal-electrode", "spo2-sensor", "emg-needle", "eeg-cup", "surface-electrode", "ionm-needle", "neuro-cable", "tens-electrode", "tens-unit", "ems-unit", "if-unit"],A={"ecg-electrode": "ecg-monitoring"},q=new URLSearchParams(location.search),v=q.get("id");v=A[v]||v;if(K.indexOf(v)<0)return;q.delete("id");var s=q.toString();location.replace(""+v+'.html'+(s?'?'+s:'')+location.hash);})();</script><!--/BP:REDIRECT-->
 <link href="../Bioprotech Design System/colors_and_type.css" rel="stylesheet"/>
 <link href="../assets/css/site.css" rel="stylesheet"/>
 <style>
@@ -243,7 +245,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 (async function () {
   
   const ALIAS = { 'ecg-electrode': 'ecg-monitoring' };
-  const id = ALIAS[window.bpQuery('id')] || window.bpQuery('id');
+  const qid = window.BP_PAGE_ID || window.bpQuery('id');
+  const id = ALIAS[qid] || qid;
   if (!id) { location.replace('index.html'); return; }
 
   const res = await fetch('../assets/data/products.json');
@@ -258,12 +261,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   const bpSeo = (d, u) => { const s = String(d || '').replace(/\s+/g, ' ').trim().slice(0, 160); let m = document.querySelector('meta[name="description"]'); if (!m) { m = document.createElement('meta'); m.name = 'description'; document.head.appendChild(m); } m.content = s; let c = document.querySelector('link[rel="canonical"]'); if (!c) { c = document.createElement('link'); c.rel = 'canonical'; document.head.appendChild(c); } c.href = 'https://www.protechsite.com' + u; };
   document.title = `${prod.name[lang]} | Bioprotech`;
-  bpSeo((prod.summary && (prod.summary.en || prod.summary.ko)) || `${prod.name.en} by Bioprotech, ${cat.name.en} medical device manufacturer.`, `/products/detail.html?id=${prod.id}`);
+  bpSeo((prod.summary && (prod.summary.en || prod.summary.ko)) || `${prod.name.en} by Bioprotech, ${cat.name.en} medical device manufacturer.`, `/products/${prod.id}.html`);
   const L = (ko, en, es) => lang === 'ko' ? ko : lang === 'es' ? (es || en) : en;
   const tx = o => o ? (o[lang] || o.en || o.ko || '') : '';
   const esc = v => String(v ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   document.getElementById('crumb-cat').textContent = cat.name[lang];
-  document.getElementById('crumb-cat').href = `category.html?cat=${cat.id}`;
+  document.getElementById('crumb-cat').href = `category-${cat.id}.html`;
   document.getElementById('crumb-prod').textContent = prod.name[lang];
   document.getElementById('prod-h1').textContent = prod.name[lang];
   document.getElementById('name-block').firstChild.nodeValue = prod.name[lang];
@@ -380,7 +383,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .slice(0, 4);
 
   document.getElementById('rel-grid').innerHTML = related.map(p => `
-    <a class="rel-card" href="detail.html?id=${p.id}">
+    <a class="rel-card" href="${p.id}.html">
       ${p.images ? `<img src="../assets/img/products/${p.images[0]}" alt="" style="height:90px;object-fit:contain;mix-blend-mode:multiply">` : ''}
       <h4>${p.name[lang]}</h4>
       <p>${p.tagline[lang]}</p>

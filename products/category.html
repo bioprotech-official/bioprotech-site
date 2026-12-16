@@ -17,6 +17,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta content="strict-origin-when-cross-origin" name="referrer"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Category | Bioprotech</title>
+<!--BP:REDIRECT--><meta content="noindex" name="robots"/>
+<script>(function(){var K=["esu", "cardio", "neuro", "pain"],A={},q=new URLSearchParams(location.search),v=q.get("cat");v=A[v]||v;if(K.indexOf(v)<0)return;q.delete("cat");var s=q.toString();location.replace("category-"+v+'.html'+(s?'?'+s:'')+location.hash);})();</script><!--/BP:REDIRECT-->
 <link href="../Bioprotech Design System/colors_and_type.css" rel="stylesheet"/>
 <link href="../assets/css/site.css" rel="stylesheet"/>
 <style>
@@ -58,7 +60,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <script src="../assets/js/chrome.js"></script>
 <script>
 (async function () {
-  const catId = window.bpQuery('cat');
+  const catId = window.BP_PAGE_ID || window.bpQuery('cat');
   if (!catId) { location.replace('index.html'); return; }
 
   const res = await fetch('../assets/data/products.json');
@@ -72,7 +74,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
   const bpSeo = (d, u) => { const s = String(d || '').replace(/\s+/g, ' ').trim().slice(0, 160); let m = document.querySelector('meta[name="description"]'); if (!m) { m = document.createElement('meta'); m.name = 'description'; document.head.appendChild(m); } m.content = s; let c = document.querySelector('link[rel="canonical"]'); if (!c) { c = document.createElement('link'); c.rel = 'canonical'; document.head.appendChild(c); } c.href = 'https://www.protechsite.com' + u; };
   document.title = `${cat.name[lang]} · ${cat.sub[lang]} | Bioprotech`;
-  bpSeo(cat.desc.en || cat.desc[lang], `/products/category.html?cat=${cat.id}`);
+  bpSeo(cat.desc.en || cat.desc[lang], `/products/category-${cat.id}.html`);
   document.getElementById('crumb-cat').textContent = cat.name[lang];
   
   document.getElementById('h1').innerHTML = `${cat.name[lang]}<span class="en" id="h1-en">${cat.sub[lang]}</span>`;
@@ -83,7 +85,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .sort((a,b) => a.order - b.order);
 
   document.getElementById('prods').innerHTML = prods.map(p => `
-    <a class="prod-card" href="detail.html?id=${p.id}" title="${p.tagline[lang]}">
+    <a class="prod-card" href="${p.id}.html" title="${p.tagline[lang]}">
       ${p.images ? `<div class="thumb"><img src="../assets/img/products/thumb/${p.id}.jpg" onerror="this.onerror=null;this.src='../assets/img/products/${p.images[0]}'" alt="${p.name[lang]}" loading="lazy"></div>` : `<div class="thumb">${({ko:'Image pending', en:'Image pending', es:'Imagen pendiente'})[lang]}</div>`}
       <div class="body">
         <div>${p.spec && p.spec.rows ? `<span class="mcount">${p.spec.rows.length} ${({ko:'models', en:'models', es:'modelos'})[lang]}</span>` : ''}<h4>${p.name[lang]}</h4></div>

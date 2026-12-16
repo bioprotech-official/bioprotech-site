@@ -116,12 +116,12 @@
     const megaCols = MEGA_CATS.map(cat => {
       const prods = MEGA_PRODS.filter(p => p.cat === cat.id);
       return `<div class="mega-col">
-        <a class="mega-cat" href="${BASE}/products/category.html?cat=${cat.id}">
+        <a class="mega-cat" href="${BASE}/products/category-${cat.id}.html">
           <span class="mega-cat-ko">${cat.name[currentLang]}</span>
           <span class="mega-cat-code">${cat.code}</span>
         </a>
         <div class="mega-items">${prods.map(p =>
-          `<a class="mega-item" href="${BASE}/products/detail.html?id=${p.id}">${p.name[currentLang]}</a>`
+          `<a class="mega-item" href="${BASE}/products/${p.id}.html">${p.name[currentLang]}</a>`
         ).join('')}</div>
       </div>`;
     }).join('');
@@ -131,7 +131,7 @@
       if (id === 'products') {
         return `<div class="nav-has-mega${active === id ? ' active' : ''}" id="nav-prod-wrap">
           <a href="${href}" class="nav-mega-btn${active === id ? ' active' : ''}" id="nav-prod-btn" data-sub="${SUB[id]}" aria-expanded="false" aria-haspopup="true">${label}</a>
-          <div class="nav-m-cats">${MEGA_CATS.map(c => `<a href="${BASE}/products/category.html?cat=${c.id}"><b>${c.code}</b><span>${c.name[currentLang]}</span></a>`).join('')}</div>
+          <div class="nav-m-cats">${MEGA_CATS.map(c => `<a href="${BASE}/products/category-${c.id}.html"><b>${c.code}</b><span>${c.name[currentLang]}</span></a>`).join('')}</div>
           <div class="nav-mega" id="nav-mega" aria-hidden="true">
             <div class="mega-wrap">
               <div class="mega-inner">${megaCols}</div>
@@ -278,10 +278,10 @@
         </div>
         <div class="foot-col">
           <h5>${L.prod}</h5>
-          <a href="${BASE}/products/category.html?cat=esu">${L.a1}</a>
-          <a href="${BASE}/products/category.html?cat=cardio">${L.a2}</a>
-          <a href="${BASE}/products/category.html?cat=neuro">${L.a3}</a>
-          <a href="${BASE}/products/category.html?cat=pain">${L.a4}</a>
+          <a href="${BASE}/products/category-esu.html">${L.a1}</a>
+          <a href="${BASE}/products/category-cardio.html">${L.a2}</a>
+          <a href="${BASE}/products/category-neuro.html">${L.a3}</a>
+          <a href="${BASE}/products/category-pain.html">${L.a4}</a>
         </div>
         <div class="foot-col">
           <h5>${L.comp}</h5>
@@ -351,16 +351,16 @@
       const all = o => o ? Object.values(o).join(' ') : '';
       const docs = [];
       if (P) {
-        P.categories.forEach(c => docs.push({ type:'cat', title:L(c.name), sub:L(c.sub), url:'/products/category.html?cat=' + c.id, text:[all(c.name), all(c.sub), all(c.desc)].join(' ') }));
+        P.categories.forEach(c => docs.push({ type:'cat', title:L(c.name), sub:L(c.sub), url:'/products/category-' + c.id + '.html', text:[all(c.name), all(c.sub), all(c.desc)].join(' ') }));
         P.products.forEach(p => {
           const models = (p.spec && p.spec.rows || []).map(r => r.join(' '));
           const cells = [].concat(...(p.spec && p.spec.rows || []).map(r => r.flatMap(v => String(v).split(/\s*\/\s*|,\s*/)))).filter(v => /[0-9]/.test(v) && /[A-Za-z]/.test(v) && v.length <= 20);
-          docs.push({ type:'prod', title:L(p.name), sub:L(p.tagline), url:'/products/detail.html?id=' + p.id, img: p.images ? p.images[0] : null,
+          docs.push({ type:'prod', title:L(p.name), sub:L(p.tagline), url:'/products/' + p.id + '.html', img: p.images ? p.images[0] : null,
             models, cells, text:[all(p.name), all(p.tagline), p.summary ? all(p.summary) : '', p.features ? Object.values(p.features).flat().join(' ') : '',
               p.catalog ? p.catalog.name : '', (p.applications || []).join(' '), models.join(' ')].join(' ') });
         });
       }
-      if (N) N.items.forEach(i => docs.push({ type:'news', title:L(i.title), sub:i.date + ' · ' + L(i.tag), url:'/news/detail.html?id=' + i.id, text:[all(i.title), all(i.summary), all(i.tag)].join(' ') }));
+      if (N) N.items.forEach(i => docs.push({ type:'news', title:L(i.title), sub:i.date + ' · ' + L(i.tag), url:'/news/' + i.id + '.html', text:[all(i.title), all(i.summary), all(i.tag)].join(' ') }));
       if (F) F.items.forEach(i => docs.push({ type:'faq', title:L(i.q), sub:L(i.a).slice(0, 80), url:'/support/faq.html', text:[all(i.q), all(i.a)].join(' ') }));
       SR_PAGES.forEach(pg => docs.push({ type:'page', title:L(pg.t), sub:'', url:pg.url, text:all(pg.t) + ' ' + pg.k }));
       docs.forEach(d => { d.lt = d.text.toLowerCase(); d.ltitle = (d.title || '').toLowerCase(); });

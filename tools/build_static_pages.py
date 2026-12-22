@@ -299,11 +299,13 @@ def main():
     tpl = update_template(ROOT / "products/detail.html", redirect_block("id", ids, "", {"ecg-electrode": "ecg-monitoring"}))
     for p in prod["products"]:
         cat = cats[p["cat"]]
-        desc = clean(en(p.get("summary"))
+        seo = p.get("seo") or {}
+        title = seo.get("title") or f'{en(p["name"])} | Bioprotech'
+        desc = clean(seo.get("description") or en(p.get("summary"))
                      or f'{en(p["name"])} by Bioprotech, {en(cat["name"])} medical device manufacturer.')
         url = f'{SITE}/products/{p["id"]}.html'
         related = [r for r in prod["products"] if r["cat"] == p["cat"] and r["id"] != p["id"]][:4]
-        s = render_head(tpl, "products/detail.html", p["id"], f'{en(p["name"])} | Bioprotech', desc, url, product_ld(p, cat, url, desc))
+        s = render_head(tpl, "products/detail.html", p["id"], title, desc, url, product_ld(p, cat, url, desc))
         s = prefill_product(s, p, cat, related)
         out = ROOT / f'products/{p["id"]}.html'
         out.write_text(s, encoding="utf-8")

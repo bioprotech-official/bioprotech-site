@@ -244,7 +244,11 @@
             ]
           ]
         }
-      ]
+      ],
+      "seo": {
+        "title": "Surgical Smoke Evacuator with ULPA Filter | Bioprotech",
+        "description": "Surgical smoke evacuator with touch-screen panel, procedure operating modes, ULPA filter and three tubing ports (1/4, 3/8, 7/8 in). Foot switch included."
+      }
     },
     {
       "id": "telescopic-smoke-pencil",
@@ -1554,7 +1558,11 @@
             ]
           ]
         }
-      ]
+      ],
+      "seo": {
+        "title": "ESU Grounding Pad (Patient Return Electrode) | Bioprotech",
+        "description": "PROPLATE ESU grounding pads with hydro-gel. Solid or split, corded or non-corded, cloth or foam backing, in adult, pediatric and neonatal sizes."
+      }
     },
     {
       "id": "ecg-monitoring",
@@ -1819,7 +1827,11 @@
             ]
           ]
         }
-      ]
+      ],
+      "seo": {
+        "title": "ECG Electrodes for Diaphoretic & Fragile Skin | Bioprotech",
+        "description": "Cloth ECG electrodes with an expanded adhesive area for diaphoretic patients, plus soft-adhesive models with a gentle abrader for fragile skin."
+      }
     },
     {
       "id": "ecg-radiolucent",
@@ -1963,7 +1975,11 @@
             ]
           ]
         }
-      ]
+      ],
+      "seo": {
+        "title": "Radiolucent ECG Electrodes | Bioprotech",
+        "description": "Radiolucent ECG electrodes for monitoring during imaging procedures. 8 models in PE foam, cloth and clear tape backing, in several shapes and sizes."
+      }
     },
     {
       "id": "ecg-stress-holter",
@@ -2105,7 +2121,11 @@
             ]
           ]
         }
-      ]
+      ],
+      "seo": {
+        "title": "Stress Test & Holter ECG Electrodes | Bioprotech",
+        "description": "Wet gel ECG electrodes for stress test and Holter monitoring. Ag/AgCl or radiolucent carbon sensor with PE foam or cloth backing, 8 models."
+      }
     },
     {
       "id": "tab-electrode",
@@ -2413,7 +2433,11 @@
             ]
           ]
         }
-      ]
+      ],
+      "seo": {
+        "title": "Neonatal ECG Electrodes, Pre-Wired | Bioprotech",
+        "description": "PRONEO pre-wired, color-coded ECG electrodes for newborns and infants. 60 cm leadwire, cloth backing, Φ1.5 or Φ2.0 sockets, radiolucent models."
+      }
     },
     {
       "id": "spo2-sensor",
@@ -2573,7 +2597,11 @@
             ]
           ]
         }
-      ]
+      ],
+      "seo": {
+        "title": "SpO₂ Sensors, Disposable & Reusable | Bioprotech",
+        "description": "OXI-PRO SpO₂ sensors in disposable and reusable types for adult, pediatric, infant and neonatal patients. 900 mm cable, gold-plated connector pins."
+      }
     },
     {
       "id": "emg-needle",
@@ -3725,7 +3753,11 @@
             ]
           ]
         }
-      ]
+      ],
+      "seo": {
+        "title": "Self-Adhesive TENS Electrode Pads | Bioprotech",
+        "description": "PROTENS self-adhesive TENS electrodes. Three gel types, latex-free, PVC-free and DEHP-free, RoHS compliant."
+      }
     },
     {
       "id": "tens-unit",
@@ -3909,7 +3941,11 @@
             ]
           ]
         }
-      ]
+      ],
+      "seo": {
+        "title": "Dual-Channel EMS Unit (Muscle Stimulator) | Bioprotech",
+        "description": "MAXEMS dual-channel EMS units with adjustable contraction, relaxation and ramp times. Analog MAXEMS 1000 and digital MAXEMS 2000 with LCD."
+      }
     },
     {
       "id": "if-unit",
@@ -3981,7 +4017,11 @@
             ]
           ]
         }
-      ]
+      ],
+      "seo": {
+        "title": "Interferential Current (IFC) Therapy Unit | Bioprotech",
+        "description": "MAX-IF 1000 dual-channel interferential current unit. Fixed 4000 Hz carrier, four frequency shift options, runs on a 9V battery or adaptor."
+      }
     }
   ]
 }

@@ -388,7 +388,11 @@
             ]
           ]
         }
-      ]
+      ],
+      "seo": {
+        "title": "Telescopic Smoke Evacuation Pencil | Bioprotech",
+        "description": "Telescopic smoke evacuation pencil extending from 2.5 to 6.0 in with a one-touch release. Swivel or elbow type, 10 or 16 ft cable, ceramic coated blade."
+      }
     },
     {
       "id": "economy-smoke-pencil",
@@ -523,7 +527,11 @@
             ]
           ]
         }
-      ]
+      ],
+      "seo": {
+        "title": "Non-Telescopic Smoke Evacuation Pencil | Bioprotech",
+        "description": "Economy smoke evacuation pencil, non-telescopic, with a sliding suction tip. Swivel or elbow type, 10 or 16 ft cable, 2.5 in ceramic coated blade."
+      }
     },
     {
       "id": "dual-extension-pencil",
@@ -657,7 +665,11 @@
             ]
           ]
         }
-      ]
+      ],
+      "seo": {
+        "title": "Dual Extension Smoke Evacuation Pencil | Bioprotech",
+        "description": "Smoke evacuation pencil with a telescopic tube and a sliding suction tip. Swivel or elbow type, 10 or 16 ft cable, 2.5 in ceramic coated blade."
+      }
     },
     {
       "id": "surgical-pencil",
@@ -1009,7 +1021,11 @@
             ]
           ]
         }
-      ]
+      ],
+      "seo": {
+        "title": "Electrosurgical (ESU) Pencil | Bioprotech",
+        "description": "PROPENCIL electrosurgical pencils with push-button or rocker switch, 2.5 in blade options and 10 or 16 ft cable. 40 models, with or without holster."
+      }
     },
     {
       "id": "smoke-adapter",
@@ -1089,7 +1105,11 @@
             ]
           ]
         }
-      ]
+      ],
+      "seo": {
+        "title": "Smoke Evacuation Adapter for ESU Pencil | Bioprotech",
+        "description": "Adapter that adds smoke evacuation to an existing ESU pencil or hyfrecator. Extendable suction tip, 3/8 in tubing in 10 ft or 16 ft lengths."
+      }
     },
     {
       "id": "laparoscopic",
@@ -1224,7 +1244,11 @@
         "laparoscopic-2.jpg",
         "laparoscopic-3.jpg",
         "laparoscopic-4.jpg"
-      ]
+      ],
+      "seo": {
+        "title": "Laparoscopic Smoke Evacuation Filter & Tubing | Bioprotech",
+        "description": "Laparoscopic smoke evacuation units and tube sets that connect to a trocar. Passive and active types with ULPA filter or fluid trap, luer lock fitting."
+      }
     },
     {
       "id": "esu-plate",
@@ -1719,7 +1743,11 @@
             ]
           ]
         }
-      ]
+      ],
+      "seo": {
+        "title": "Disposable ECG Monitoring Electrodes | Bioprotech",
+        "description": "Disposable snap-type ECG electrodes for routine monitoring. PE foam, cloth or clear tape backing, 9 models for adult and pediatric patients."
+      }
     },
     {
       "id": "ecg-diaphoretic",
@@ -2245,7 +2273,11 @@
             ]
           ]
         }
-      ]
+      ],
+      "seo": {
+        "title": "Resting ECG Tab Electrodes | Bioprotech",
+        "description": "PROTAB tab electrodes for resting diagnostic ECG. Radiolucent, PET and Ag/AgCl construction, conductive adhesive, four sizes, cards of 10."
+      }
     },
     {
       "id": "neonatal-electrode",
@@ -2836,7 +2868,11 @@
             ]
           ]
         }
-      ]
+      ],
+      "seo": {
+        "title": "EMG Needle Electrodes, Concentric & Monopolar | Bioprotech",
+        "description": "Single-use concentric and monopolar EMG needle electrodes with color-coded hubs. Sterile, individually packed, non-wired or prewired monopolar types."
+      }
     },
     {
       "id": "eeg-cup",
@@ -3074,7 +3110,11 @@
             ]
           ]
         }
-      ]
+      ],
+      "seo": {
+        "title": "EEG Cup Electrodes, Disposable & Reusable | Bioprotech",
+        "description": "10 mm EEG cup electrodes for EEG, EP and PSG. Disposable Ag/AgCl type with DIN 42802 lead wires, or reusable gold-plated silver and silver cups."
+      }
     },
     {
       "id": "surface-electrode",
@@ -3242,7 +3282,11 @@
             ]
           ]
         }
-      ]
+      ],
+      "seo": {
+        "title": "Surface Electrodes for EMG, NCS & EP | Bioprotech",
+        "description": "Pre-gelled disposable surface electrodes for EMG, NCS, EP and PSG: 4-disk, ground, NCS surface and NCS trio types with hydrogel and Ag/AgCl layers."
+      }
     },
     {
       "id": "ionm-needle",
@@ -3493,7 +3537,11 @@
             ]
           ]
         }
-      ]
+      ],
+      "seo": {
+        "title": "IONM Subdermal Needle Electrodes | Bioprotech",
+        "description": "Single-use prewired subdermal needle electrodes for IONM, EP and EEG. Single or twisted pair, 27G, 12 or 15 mm, 1.5 mm touchproof connector, sterile."
+      }
     },
     {
       "id": "neuro-cable",
@@ -3624,7 +3672,11 @@
             ]
           ]
         }
-      ]
+      ],
+      "seo": {
+        "title": "EMG Needle & Surface Electrode Cables | Bioprotech",
+        "description": "Reusable neurology cables for concentric needles (5-pin DIN), monopolar needles (1.5 mm DIN 42802) and surface electrodes (alligator clip lead set)."
+      }
     },
     {
       "id": "tens-electrode",
@@ -3847,7 +3899,11 @@
             ]
           ]
         }
-      ]
+      ],
+      "seo": {
+        "title": "Dual-Channel TENS Unit, Analog & Digital | Bioprotech",
+        "description": "MAXTENS dual-channel TENS units with burst, modulation and normal modes. Analog MAXTENS 1000 and digital MAXTENS 2000 with LCD, 9V battery powered."
+      }
     },
     {
       "id": "ems-unit",

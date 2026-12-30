@@ -191,26 +191,21 @@ def prefill_product(s, p, cat, related):
 
 
 def product_ld(p, cat, url, desc):
-    prod = {
-        "@type": "Product",
-        "@id": url + "#product",
+    # A plain WebPage, not schema.org Product: Google requires offers/review/
+    # aggregateRating for Product snippets, and prices are not published here,
+    # so Product items were reported as invalid (Search Console, 2026-12).
+    page = {
+        "@type": "WebPage",
+        "@id": url,
+        "url": url,
         "name": en(p["name"]),
         "description": clean(en(p.get("summary")) or desc, 500),
-        "url": url,
-        "category": f'{en(cat["name"])} / {en(cat["sub"])}',
-        "brand": {"@type": "Brand", "name": "Bioprotech"},
-        "manufacturer": {"@id": ORG_ID},
+        "isPartOf": {"@type": "WebSite", "url": SITE + "/", "name": "Bioprotech"},
+        "publisher": {"@id": ORG_ID},
     }
     if p.get("images"):
-        prod["image"] = [f'{SITE}/assets/img/products/{i}' for i in p["images"]]
-    props = [{"@type": "PropertyValue", "name": k, "value": str(v)} for k, v in (p.get("keyspecs") or {}).items()]
-    if props:
-        prod["additionalProperty"] = props
-    sp = p.get("spec") or {}
-    if sp.get("rows"):
-        models = [r[0] for r in sp["rows"] if r]
-        prod["model"] = models[:50]
-    return {"@graph": [ORGANIZATION, prod, breadcrumb([
+        page["primaryImageOfPage"] = f'{SITE}/assets/img/products/{p["images"][0]}'
+    return {"@graph": [ORGANIZATION, page, breadcrumb([
         ("Products", SITE + "/products/index.html"),
         (en(cat["name"]), f'{SITE}/products/category-{cat["id"]}.html'),
         (en(p["name"]), url)])]}
